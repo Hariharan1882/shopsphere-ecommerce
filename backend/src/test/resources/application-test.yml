@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:shopspheretest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;INIT=CREATE SCHEMA IF NOT EXISTS shopsphere
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        default_schema: shopsphere
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-secret-key-for-shopsphere-integration-tests-minimum-32-bytes-long-2026
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:5173
+  upload:
+    dir: target/test-uploads
+  payment:
+    webhook-secret: test-webhook-secret-2026
+  seed:
+    demo-data: false

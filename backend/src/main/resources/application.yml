@@ -1,0 +1,83 @@
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain,text/css,application/javascript
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  application:
+    name: shopsphere-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopsphere?currentSchema=shopsphere}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 600000
+      keepalive-time: 120000
+      pool-name: ShopSpherePool
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: shopsphere
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+    show-sql: false
+  flyway:
+    enabled: true
+    schemas: shopsphere
+    default-schema: shopsphere
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:shopsphere-dev-jwt-secret-key-please-override-in-production-env-2026-hmac-sha256}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173,http://localhost:3000,http://127.0.0.1:5173}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:shopsphere-sandbox-webhook-secret-2026}
+  seed:
+    demo-data: ${SEED_DEMO_DATA:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.shopsphere: INFO
+    org.flywaydb: INFO
